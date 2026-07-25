@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+option csharp_namespace = "EdgeTelemetryBroker.Protos";
+
+package telemetry;
+
+service TelemetryBroker {
+  rpc SendTelemetry (TelemetryRequest) returns (TelemetryResponse);
+  rpc StreamTelemetry (stream TelemetryRequest) returns (TelemetrySummaryResponse);
+}
+
+message TelemetryRequest {
+  string device_id = 1;
+  int64 timestamp_epoch_ms = 2;
+  double cpu_usage_percent = 3;
+  double cpu_temp_celsius = 4;
+  double ram_usage_percent = 5;
+  int32 active_fps = 6;
+  string status_msg = 7;
+}
+
+message TelemetryResponse {
+  bool success = 1;
+  string message = 2;
+  int64 server_time_ms = 3;
+}
+
+message TelemetrySummaryResponse {
+  int32 total_received = 1;
+  bool success = 2;
+  string summary_message = 3;
+}
